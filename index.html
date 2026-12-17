@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planner</title>
+<meta name="description" content="Planner, planejador pessoal com tarefas, hábitos, metas, calendário, diário, finanças e Pomodoro. Seus dados ficam no navegador.">
+<link rel="icon" href="icons/planner-p-lilas-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/planner-p-lilas-180.png">
+<meta name="apple-mobile-web-app-title" content="Planner">
+<meta name="application-name" content="Planner">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f6f1e5">
+<link rel="stylesheet" href="css/style.css?v=solid1">
+<link rel="stylesheet" href="css/ui-kit.css?v=dark-contrast-1">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true"><symbol id="icon-dashboard" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></symbol><symbol id="icon-tasks" viewBox="0 0 24 24"><path d="M9 6h12 M9 12h12 M9 18h12 M3 6l1 1 2-2 M3 12l1 1 2-2 M3 18l1 1 2-2"/></symbol><symbol id="icon-habits" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5 M4 14a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></symbol><symbol id="icon-goals" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9z M12 7a5 5 0 1 0 5 5 5 5 0 0 0-5-5z M12 12l8-8"/></symbol><symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M3 6h18v15H3z M3 10h18 M7 3v5 M17 3v5 M7 14h2m3 0h2m3 0h1M7 17h2m3 0h2"/></symbol><symbol id="icon-planner" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l3 2"/></symbol><symbol id="icon-notes" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8m-8 4h8"/></symbol><symbol id="icon-journal" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M8 3v18 M11 8h5m-5 4h5m-5 4h3"/></symbol><symbol id="icon-budget" viewBox="0 0 24 24"><path d="M3 6h16v14H3z M3 6l13-3v3 M21 10h-6v6h6z M17 13h1"/></symbol><symbol id="icon-health" viewBox="0 0 24 24"><path d="M12 21 4 13C-1 8 6 2 12 8c6-6 13 0 8 5z M4 13h4l2-3 3 6 2-3h5"/></symbol><symbol id="icon-media" viewBox="0 0 24 24"><path d="M3 4h6l3 2 3-2h6v15h-6l-3 2-3-2H3z M12 6v15"/></symbol><symbol id="icon-tools" viewBox="0 0 24 24"><path d="M3 8h18v12H3z M8 8V5h8v3 M3 13h18 M10 13v2h4v-2"/></symbol><symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4"/></symbol><symbol id="icon-edit" viewBox="0 0 24 24"><path d="M4 20l4-.8L20 7l-3-3L5 16z M15 6l3 3"/></symbol><symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 10v7 M14 10v7"/></symbol><symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></symbol><symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="icon-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol><symbol id="icon-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="icon-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16m-16 6h16m-16 6h16"/></symbol><symbol id="icon-sun" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol><symbol id="icon-moon" viewBox="0 0 24 24"><path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10z"/></symbol><symbol id="icon-water" viewBox="0 0 24 24"><path d="M12 3C9 8 5 11 5 15a7 7 0 0 0 14 0c0-4-4-7-7-12z"/></symbol><symbol id="icon-weight" viewBox="0 0 24 24"><path d="M4 5h16v15H4z M8 9a4 4 0 0 1 8 0m-4 1 2-2"/></symbol><symbol id="icon-calculator" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M8 7h8m-7 5h1m4 0h1m-6 4h1m4 0h1"/></symbol><symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol><symbol id="icon-undo" viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 0 1 0 12M4 10l5-5m-5 5 5 5"/></symbol><symbol id="icon-copy" viewBox="0 0 24 24"><path d="M8 8h12v12H8z M16 4H4v12"/></symbol><symbol id="icon-save" viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4z M8 4v6h8V4 M8 20v-6h8v6"/></symbol><symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M5 15v5h14v-5"/></symbol><symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 16v4h14v-4"/></symbol><symbol id="icon-person" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M5 21v-2a7 7 0 0 1 14 0v2"/></symbol><symbol id="icon-info" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 11v6m0-10v1"/></symbol><symbol id="icon-idea" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4 M8 14a6 6 0 1 1 8 0l-1 2H9z"/></symbol><symbol id="icon-appearance" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 14l5-5 4 5 2-2 5 5"/></symbol><symbol id="icon-timer" viewBox="0 0 24 24"><path d="M8 4h8M8 20h8M8 4v3l4 5 4-5V4m-8 16v-3l4-5 4 5v3"/></symbol><symbol id="icon-streak" viewBox="0 0 24 24"><path d="M13 3c1 5 6 7 6 12a7 7 0 0 1-14 0c0-3 2-5 4-7 0 3 1 4 2 4 2-2 3-5 2-9z"/></symbol><symbol id="icon-birthday" viewBox="0 0 24 24"><path d="M4 12h16v8H4z M4 16c2 2 4 2 6 0s4-2 6 0 3 1 4 0 M8 8v4m4-6v6m4-4v4"/></symbol><symbol id="icon-mood-1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 16q4-6 8 0 M7 8l2 2m8-2-2 2"/></symbol><symbol id="icon-mood-2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 16q4-4 8 0 M8 9h.1m8 0h.1"/></symbol><symbol id="icon-mood-3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 15h8 M8 9h.1m8 0h.1"/></symbol><symbol id="icon-mood-4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0 M8 9h.1m8 0h.1"/></symbol><symbol id="icon-mood-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 13h10q-1 6-5 6t-5-6z M7 9l1-1 1 1m6 0 1-1 1 1"/></symbol><symbol id="icon-workouts" viewBox="0 0 24 24"><path d="M3 10v4m3-7v10m12-10v10m3-7v4M6 12h12"/></symbol></svg>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand planner-brand">
+    <img class="planner-wordmark" src="icons/planner-wordmark.png" width="138" height="46" alt="Planner">
+  </div>
+  <nav class="nav" id="nav">
+    <a data-v="dashboard" class="active"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-dashboard"/></svg>Painel</a>
+    <a data-v="tasks"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-tasks"/></svg>Tarefas</a>
+    <a data-v="habits"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-habits"/></svg>Hábitos</a>
+    <a data-v="goals"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-goals"/></svg>Metas</a>
+    <a data-v="calendar"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-calendar"/></svg>Calendário</a>
+    <a data-v="planner"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-planner"/></svg>Planejador diário</a>
+    <a data-v="notes"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-notes"/></svg>Anotações</a>
+    <a data-v="journal"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-journal"/></svg>Diário e humor</a>
+    <a data-v="budget"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-budget"/></svg>Finanças</a>
+    <a data-v="health"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-health"/></svg>Saúde</a>
+    <a data-v="work"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-tools"/></svg>Trabalho</a>
+    <a data-v="workouts"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-workouts"/></svg>Treinos</a>
+    <a data-v="media"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-media"/></svg>Leituras e mídia</a>
+    <a data-v="tools"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-tools"/></svg>Ferramentas</a>
+    <a data-v="settings"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-settings"/></svg>Configurações</a>
+  </nav>
+  <div class="side-foot">Os dados são salvos neste navegador.<br>Faça backup em Configurações → Exportar.</div>
+</aside>
+<div class="scrim" id="scrim" onclick="toggleSide(false)"></div>
+<div class="main">
+  <header class="topbar">
+    <button class="iconbtn burger" aria-label="Abrir menu" onclick="toggleSide()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-menu"/></svg></button>
+    <div class="tb-title" id="tb-title">Painel</div>
+    <div style="flex:1"></div>
+    <div class="tb-clock"><b id="tb-time">--:--:--</b><span class="mini" id="tb-date"></span></div>
+    <button class="iconbtn" id="theme-btn" aria-label="Alternar tema claro e escuro" onclick="toggleTheme()" title="Alternar tema claro e escuro"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-moon"/></svg></button>
+  </header>
+  <main>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="view active" id="view-dashboard">
+    <div class="spread today-header">
+      <div class="grow">
+        <h1 id="greet">Olá!</h1>
+        <p class="today-summary" id="today-summary"></p>
+      </div>
+      <button class="btn pri" onclick="go('tasks');document.getElementById('t-title').focus()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plus"/></svg> Nova tarefa</button>
+    </div>
+    <div class="grid g4" id="statcards"></div>
+    <section class="card day-focus" aria-labelledby="day-focus-title">
+      <div class="spread">
+        <h2 id="day-focus-title">Foco do dia</h2>
+        <button class="btn sm" onclick="go('tasks')">Abrir tarefas</button>
+      </div>
+      <div id="day-focus-list" class="list"></div>
+    </section>
+    <section class="card" aria-labelledby="dash-work-title">
+      <div class="spread work-section-heading">
+        <h3 id="dash-work-title">Entregas de trabalho</h3>
+        <button class="btn sm" onclick="go('work')">Abrir Trabalho</button>
+      </div>
+      <div class="list work-list" id="dash-work"></div>
+    </section>
+    <div class="grid g2 today-grid">
+      <div class="card"><div class="spread"><h3>Hoje e atrasadas</h3><button class="btn sm" onclick="go('tasks')">Ver tarefas</button></div><div id="dash-tasks" class="list"></div></div>
+      <div class="card"><div class="spread"><h3>Próximos eventos</h3><button class="btn sm" onclick="go('calendar')">Abrir agenda</button></div><div id="dash-events" class="list"></div></div>
+      <div class="card"><h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-habits"/></svg> Hábitos de hoje</h3><div id="dash-habits" class="row wrap"></div></div>
+      <div class="card"><h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-idea"/></svg> Frase do dia</h3><blockquote class="quote" id="quote"></blockquote></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-calendar"/></svg> Este mês</h3><div class="cal mini-cal" id="mini-cal"></div></div>
+      <div class="card"><h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-budget"/></svg> Resumo financeiro do mês</h3><div id="dash-budget"></div></div>
+    </div>
+    <div class="card annual-overview">
+      <div class="spread"><h3 style="margin:0">Acompanhe seu ano</h3><span class="pill" id="cd-flag">2027</span></div>
+      <div class="cd" id="year-countdown"></div>
+      <div class="pg" style="height:12px"><i id="year-progress"></i></div>
+      <div class="mini" id="year-progress-label" style="margin-top:6px"></div>
+    </div>
+  </section>
+
+  <!-- ============ TASKS ============ -->
+  <section class="view" id="view-tasks">
+    <header class="section-banner" data-tone="lilac">
+      <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-tasks"/></svg> Tarefas</h1>
+      <p class="sub">Organize suas tarefas por prioridade, prazo e categoria.</p>
+    </header>
+    <div class="card">
+      <form class="row wrap" onsubmit="return addTask(event)">
+        <input id="t-title" placeholder="O que precisa ser feito?" required>
+        <input id="t-due" type="date" style="max-width:170px">
+        <select id="t-pri" style="max-width:140px">
+          <option value="high">Alta</option>
+          <option value="med" selected>Média</option>
+          <option value="low">Baixa</option>
+        </select>
+        <input id="t-cat" placeholder="Categoria (ex.: Trabalho)" style="max-width:180px">
+        <button class="btn pri">Adicionar tarefa</button>
+      </form>
+    </div>
+    <div class="spread wrap" style="margin:4px 0 10px">
+      <div class="seg" id="task-filters">
+        <button data-f="all" class="on" onclick="setTF('all')">Todos</button>
+        <button data-f="today" onclick="setTF('today')">Hoje</button>
+        <button data-f="up" onclick="setTF('up')">Próximas</button>
+        <button data-f="over" onclick="setTF('over')">Atrasadas</button>
+        <button data-f="done" onclick="setTF('done')">Concluídas</button>
+      </div>
+      <input id="t-search" placeholder="Pesquisar tarefas" oninput="TQ=this.value;renderTasks()" style="max-width:230px">
+    </div>
+    <div class="pg"><i id="task-pg"></i></div>
+    <div class="mini" id="task-stats" style="margin:6px 0 12px"></div>
+    <div id="task-list" class="list"></div>
+  </section>
+
+  <!-- ============ HABITS ============ -->
+  <section class="view" id="view-habits">
+    <header class="section-banner" data-tone="lime">
+      <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-habits"/></svg> Acompanhamento de hábitos</h1>
+      <p class="sub">Registre seus hábitos e acompanhe sua frequência ao longo do ano.</p>
+    </header>
+    <div class="card">
+      <form class="row wrap" onsubmit="return addHabit(event)">
+        <input id="h-emoji" placeholder="Emoji" maxlength="4" style="max-width:90px">
+        <input id="h-name" placeholder="Nome do hábito (ex.: Ler por 20 minutos)" required>
+        <button class="btn pri">Adicionar hábito</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="spread"><h3 style="margin:0">Últimos 14 dias</h3><span class="pill" id="h-overall"></span></div>
+      <div id="h-grid" style="margin-top:12px"></div>
+    </div>
+    <div class="grid g3" id="h-stats"></div>
+  </section>
+  <!-- ============ GOALS ============ -->
+  <section class="view" id="view-goals">
+    <header class="section-banner" data-tone="lilac">
+      <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-goals"/></svg> Metas</h1>
+      <p class="sub">Defina objetivos, acompanhe o progresso e registre suas conquistas.</p>
+    </header>
+    <div class="seg" id="g-years"></div>
+    <div class="spread wrap" style="margin:14px 0 6px">
+      <button class="btn pri" onclick="editGoal()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plus"/></svg> Nova meta</button>
+      <span class="muted" id="g-sum"></span>
+    </div>
+    <div class="grid g2" id="g-list"></div>
+  </section>
+
+  <!-- ============ CALENDAR ============ -->
+  <section class="view" id="view-calendar">
+    <header class="section-banner" data-tone="rose">
+      <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-calendar"/></svg> Calendário</h1>
+      <p class="sub">Planeje de 2026 a 2030 e cadastre eventos com repetição anual, como aniversários.</p>
+    </header>
+    <div class="grid g2f">
+      <div class="card">
+        <div class="spread wrap" style="margin-bottom:12px">
+          <div class="row wrap">
+            <button class="btn sm" onclick="calMove(-1)" aria-label="Mês anterior"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-back"/></svg></button>
+            <h3 style="margin:0;min-width:150px;text-align:center" id="cal-label"></h3>
+            <button class="btn sm" onclick="calMove(1)" aria-label="Próximo mês"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-next"/></svg></button>
+            <button class="btn sm" onclick="calToday()">Hoje</button>
+          </div>
+          <select id="cal-year" onchange="calJumpYear(this.value)" style="max-width:110px"></select>
+        </div>
+        <div class="cal" id="cal-head"></div>
+        <div class="cal" id="cal-grid"></div>
+        <div class="legend">
+          <span class="lg"><i style="background:var(--acc)"></i> evento</span>
+          <span class="lg"><i style="background:#e8794a"></i> prazo de tarefa</span>
+          <span class="lg"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-habits"/></svg> repete todo ano</span>
+        </div>
+      </div>
+      <div class="card" id="cal-day-card"></div>
+    </div>
+    <section class="card" aria-labelledby="week-label">
+      <div class="spread wrap">
+        <h3 id="week-label">Visão semanal</h3>
+        <div class="row">
+          <button class="btn sm" onclick="calWeek(-1)" aria-label="Semana anterior"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-back"/></svg></button>
+          <button class="btn sm" onclick="calToday()">Hoje</button>
+          <button class="btn sm" onclick="calWeek(1)" aria-label="Próxima semana"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-next"/></svg></button>
+        </div>
+      </div>
+      <div class="mini" id="week-range"></div>
+      <div class="week-grid" id="cal-week"></div>
+    </section>
+  </section>
+
+  <!-- ============ DAY PLANNER ============ -->
+  <section class="view" id="view-planner">
+    <header class="section-banner" data-tone="peach">
+      <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-planner"/></svg> Planejador diário</h1>
+      <p class="sub">Planeje o dia por horário, das 5h às 23h.</p>
+    </header>
+    <div class="spread wrap">
+      <input type="date" id="p-date" onchange="renderPlanner()" style="max-width:190px">
+      <div class="row wrap">
+        <button class="btn sm" onclick="planShift(-1)"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-back"/></svg> Dia anterior</button>
+        <button class="btn sm" onclick="planToday()">Hoje</button>
+        <button class="btn sm" onclick="planShift(1)">Próximo dia <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-next"/></svg></button>
+        <button class="btn sm" onclick="copyYesterday()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-copy"/></svg> Copiar do dia anterior</button>
+        <button class="btn sm" onclick="clearDay()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-trash"/></svg> Limpar dia</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="spread" style="margin-bottom:8px"><h3 style="margin:0" id="p-label"></h3><span class="mini" id="p-dow"></span></div>
+      <div id="p-rows"></div>
+    </div>
+  </section>
+
+  <!-- ============ NOTES ============ -->
+  <section class="view" id="view-notes">
+    <header class="section-banner" data-tone="peach">
+      <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-notes"/></svg> Anotações</h1>
+      <p class="sub">Guarde ideias, listas e planos.</p>
+    </header>
+    <div class="spread wrap" style="margin-bottom:14px">
+      <input id="n-search" placeholder="Pesquisar anotações" oninput="renderNotes()" style="max-width:260px">
+      <button class="btn pri" onclick="editNote()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plus"/></svg> Nova anotação</button>
+    </div>
+    <div class="grid g3" id="n-list"></div>
+  </section>
+
+  <!-- ============ JOURNAL ============ -->
+  <section class="view" id="view-journal">
+    <header class="section-banner" data-tone="rose">
+      <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-journal"/></svg> Diário e humor</h1>
+      <p class="sub">Registre seu dia e acompanhe seu humor ao longo do tempo.</p>
+    </header>
+    <div class="grid g2">
+      <div class="card">
+        <div class="spread wrap"><h3 style="margin:0">Registro</h3><input type="date" id="j-date" onchange="journalPickDate()" style="max-width:180px"></div>
+        <div class="mood" id="j-mood"></div>
+        <textarea id="j-text" placeholder="Como foi seu dia? O que você aprendeu, gostou de fazer ou achou difícil?"></textarea>
+        <div class="spread" style="margin-top:12px">
+          <button class="btn pri" onclick="saveJournal()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-save"/></svg> Salvar registro</button>
+          <span class="muted" id="j-streak"></span>
+        </div>
+        <div class="mini" style="margin-top:8px" id="j-saved-info"></div>
+      </div>
+      <div class="card">
+        <h3>Humor nos últimos 14 dias</h3>
+        <div id="j-chart"></div>
+        <h3 style="margin-top:18px">Registros anteriores</h3>
+        <div id="j-list" class="list" style="max-height:330px;overflow:auto"></div>
+      </div>
+    </div>
+  </section>
+  <!-- ============ BUDGET ============ -->
+  <section class="view" id="view-budget">
+    <header class="section-banner" data-tone="lime">
+      <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-budget"/></svg> Finanças</h1>
+      <p class="sub">Acompanhe suas receitas e despesas por categoria, mês a mês.</p>
+    </header>
+    <div class="spread wrap">
+      <div class="row">
+        <button class="btn sm" onclick="budgetMonthShift(-1)" aria-label="Mês anterior"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-back"/></svg></button>
+        <select id="b-month" onchange="BM.month=this.value;renderBudget()" style="max-width:170px"></select>
+        <button class="btn sm" onclick="budgetMonthShift(1)" aria-label="Próximo mês"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-next"/></svg></button>
+      </div>
+      <span class="pill" id="b-alltime"></span>
+    </div>
+    <div class="grid g4" id="b-cards"></div>
+    <div class="grid g2">
+      <div class="card"><h3>Despesas por categoria — <span id="b-catmonth" style="font-weight:600"></span></h3><div id="b-cats"></div></div>
+      <div class="card"><h3>Principais categorias</h3><div id="b-top"></div></div>
+    </div>
+    <div class="card">
+      <h3>Adicionar lançamento</h3>
+      <form class="entry-fields" onsubmit="return addEntry(event)">
+        <select id="e-type">
+          <option value="expense">Despesa</option>
+          <option value="income">Receita</option>
+        </select>
+        <input id="e-amount" type="number" step="0.01" min="0" placeholder="Valor" required>
+        <input id="e-cat" list="cat-list" placeholder="Categoria" required>
+        <datalist id="cat-list">
+          <option>Salário</option><option>Trabalho autônomo</option><option>Presente</option><option>Aluguel</option>
+          <option>Supermercado</option><option>Transporte</option><option>Restaurantes</option><option>Lazer</option>
+          <option>Saúde</option><option>Contas</option><option>Compras</option><option>Viagem</option><option>Outros</option>
+        </datalist>
+        <input id="e-date" type="date">
+        <input id="e-note" placeholder="Observação (opcional)">
+        <button class="btn pri">Adicionar</button>
+      </form>
+    </div>
+    <div class="card"><h3>Lançamentos — <span id="b-listmonth" style="font-weight:600"></span></h3><div id="b-list" class="list"></div></div>
+  </section>
+
+  <!-- ============ HEALTH ============ -->
+  <section class="view" id="view-health">
+    <header class="section-banner" data-tone="rose">
+      <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-health"/></svg> Saúde</h1>
+      <p class="sub">Acompanhe a ingestão de água, o sono e o peso.</p>
+    </header>
+    <div class="grid g2">
+      <div class="card">
+        <h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-water"/></svg> Água</h3>
+        <div class="spread wrap">
+          <div class="big">hoje: <span id="w-count">0</span><span class="muted" style="font-size:15px"> / <span id="w-goal">8</span> copos</span></div>
+          <div class="row"><button class="btn pri" onclick="drink()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plus"/></svg>1 copo</button><button class="btn" onclick="undrink()">−1</button></div>
+        </div>
+        <div class="pg" style="margin:10px 0 14px"><i id="w-pg"></i></div>
+        <div id="w-chart"></div>
+        <form class="row wrap" style="margin-top:10px" onsubmit="return setWaterLog(event)">
+          <input type="date" id="w-date" style="max-width:170px">
+          <input type="number" id="w-amt" min="0" max="20" placeholder="Copos" style="max-width:120px">
+          <button class="btn sm">Salvar na data</button>
+        </form>
+        <div class="mini" style="margin-top:6px">Salve 0 para limpar o registro daquele dia. Dias registrados:</div>
+        <div id="w-list" class="list" style="margin-top:6px"></div>
+      </div>
+      <div class="card">
+        <h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-moon"/></svg> Registro de sono</h3>
+        <form class="row wrap" onsubmit="return addSleep(event)">
+          <input type="date" id="sl-date" style="max-width:170px">
+          <input type="number" step="0.5" min="0" max="24" id="sl-hours" placeholder="Horas de sono" required>
+          <button class="btn pri">Registrar</button>
+        </form>
+        <div id="sl-chart" style="margin-top:12px"></div>
+        <div class="mini" style="font-weight:700;margin:12px 0 6px">DIAS REGISTRADOS</div>
+        <div id="sl-list" class="list"></div>
+      </div>
+      <div class="card">
+        <h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-weight"/></svg> Controle de peso</h3>
+        <form class="row wrap" onsubmit="return addWeight(event)">
+          <input type="date" id="wt-date" style="max-width:170px">
+          <input type="number" step="0.1" min="0" id="wt-kg" placeholder="Peso (kg)" required>
+          <button class="btn pri">Registrar</button>
+        </form>
+        <div id="wt-chart" style="margin-top:12px"></div>
+        <div class="mini" id="wt-stats"></div>
+        <div class="mini" style="font-weight:700;margin:14px 0 6px">REGISTROS</div>
+        <div id="wt-list" class="list"></div>
+      </div>
+      <div class="card">
+        <h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-calculator"/></svg> Calculadora de IMC</h3>
+        <div class="row wrap">
+          <input type="text" inputmode="decimal" id="bmi-h" aria-label="Altura em metros ou centímetros" placeholder="Altura (m ou cm)" oninput="calcBMI()">
+          <input type="text" inputmode="decimal" id="bmi-w" aria-label="Peso em quilogramas" placeholder="Peso (kg)" oninput="calcBMI()">
+        </div>
+        <div id="bmi-out" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ READ & WATCH ============ -->
+  <section class="view" id="view-work">
+    <header class="section-banner" data-tone="lilac">
+      <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-tools"/></svg> Trabalho</h1>
+      <p class="sub">Acompanhe entregas, prazos e clientes.</p>
+    </header>
+    <div class="grid work-grid">
+      <section class="card">
+        <div class="spread work-section-heading">
+          <h3>Entregas</h3>
+          <button class="btn pri sm" onclick="editWorkDelivery()">Nova entrega</button>
+        </div>
+        <div class="row wrap work-section-heading">
+          <label for="work-filter" class="mini">Mostrar</label>
+          <select id="work-filter" onchange="renderWork()">
+            <option value="pending">Pendentes</option>
+            <option value="done">Entregues</option>
+            <option value="all">Todas</option>
+          </select>
+        </div>
+        <div class="list work-list" id="work-deliveries"></div>
+      </section>
+      <section class="card">
+        <div class="spread work-section-heading">
+          <h3>Clientes</h3>
+          <button class="btn pri sm" onclick="editWorkClient()">Novo cliente</button>
+        </div>
+        <div class="list work-list" id="work-clients"></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="view" id="view-workouts">
+    <header class="section-banner" data-tone="lime">
+      <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-workouts"/></svg> Treinos</h1>
+      <p class="sub">Monte suas fichas, registre as séries e acompanhe suas cargas.</p>
+    </header>
+    <div id="workout-active"></div>
+    <div class="card">
+      <div class="spread wrap">
+        <h3>Fichas de treino</h3>
+        <button class="btn pri" onclick="editWorkoutPlan()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plus"/></svg> Nova ficha</button>
+      </div>
+      <div id="workout-plans" class="workout-grid"></div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Treinos agendados</h3>
+        <div id="workout-scheduled" class="list"></div>
+      </div>
+      <div class="card">
+        <h3>Histórico por exercício</h3>
+        <label for="workout-history-select" class="mini">Exercício</label>
+        <select id="workout-history-select" onchange="renderWorkoutHistory()"></select>
+        <div id="workout-history" class="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-media">
+    <header class="section-banner" data-tone="rose">
+      <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-media"/></svg> Leituras e mídia</h1>
+      <p class="sub">Organize e avalie livros, filmes, séries, jogos e cursos.</p>
+    </header>
+    <div class="card">
+      <form class="row wrap" onsubmit="return addMedia(event)">
+        <select id="m-type" style="max-width:130px"><option value="Book">Livro</option><option value="Movie">Filme</option><option value="Series">Série</option><option value="Game">Jogo</option><option value="Course">Curso</option></select>
+        <input id="m-title" placeholder="Título" required>
+        <select id="m-status" style="max-width:150px"><option value="Planned">Planejado</option><option value="In progress">Em andamento</option><option value="Completed">Concluído</option></select>
+        <button class="btn pri">Adicionar</button>
+      </form>
+    </div>
+    <div class="spread wrap" style="margin-bottom:12px">
+      <div class="seg" id="m-filters">
+        <button data-f="all" class="on" onclick="setMF('all')">Todos</button>
+        <button data-f="Book" onclick="setMF('Book')">Livros</button>
+        <button data-f="Movie" onclick="setMF('Movie')">Filmes</button>
+        <button data-f="Series" onclick="setMF('Series')">Séries</button>
+        <button data-f="Game" onclick="setMF('Game')">Jogos</button>
+        <button data-f="Course" onclick="setMF('Course')">Cursos</button>
+      </div>
+      <div class="seg" id="m-sfilters">
+        <button data-f="all" class="on" onclick="setMS('all')">Qualquer status</button>
+        <button data-f="Planned" onclick="setMS('Planned')">Planejado</button>
+        <button data-f="In progress" onclick="setMS('In progress')">Em andamento</button>
+        <button data-f="Completed" onclick="setMS('Completed')">Concluído</button>
+      </div>
+    </div>
+    <div class="grid g2" id="m-list"></div>
+  </section>
+
+  <!-- ============ TOOLS ============ -->
+  <section class="view" id="view-tools">
+    <header class="section-banner" data-tone="peach">
+      <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-tools"/></svg> Ferramentas</h1>
+      <p class="sub">Use o timer de foco, crie contagens regressivas e faça cálculos.</p>
+    </header>
+    <div class="grid g2">
+      <div class="card" style="text-align:center">
+        <h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-timer"/></svg> Timer Pomodoro</h3>
+        <div class="row wrap" style="justify-content:center;margin-bottom:6px">
+          <span class="pill" id="pomo-mode">25 min de foco</span>
+          <span class="pill ok" id="pomo-sessions">Sessões de hoje: 0</span>
+        </div>
+        <div class="pomowrap">
+          <svg class="ring" viewBox="0 0 172 172">
+            <circle class="ring-bg" cx="86" cy="86" r="72"/>
+            <circle class="ring-fg" id="pomo-ring" cx="86" cy="86" r="72"/>
+          </svg>
+          <div class="pomo-t" id="pomo-time">25:00</div>
+        </div>
+        <div class="row wrap" style="justify-content:center">
+          <button class="btn sm" onclick="pomoSet('focus')">Foco</button>
+          <button class="btn sm" onclick="pomoSet('break')">Pausa</button>
+          <button class="btn pri" id="pomo-start" onclick="pomoToggle()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-play"/></svg> Iniciar</button>
+          <button class="btn" onclick="pomoReset()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-undo"/></svg> Reiniciar</button>
+        </div>
+        <div class="mini" style="margin-top:10px">25 min de foco e 5 min de pausa, com aviso sonoro ao final.</div>
+      </div>
+      <div class="card">
+        <h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-timer"/></svg> Contagens regressivas</h3>
+        <form class="row wrap" onsubmit="return addCd(event)">
+          <input id="cd-name" placeholder="Nome (ex.: Viagem ao Japão)" required>
+          <input id="cd-target" type="datetime-local" value="2027-12-31T23:59" required style="max-width:230px">
+          <button class="btn pri">Adicionar</button>
+        </form>
+        <div id="cd-list" class="list" style="margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-budget"/></svg> Simulador de economia</h3>
+        <div class="row wrap">
+          <input type="number" id="sv-target" placeholder="Valor da meta" oninput="calcSavings()">
+          <input type="number" id="sv-saved" placeholder="Valor já guardado" oninput="calcSavings()">
+        </div>
+        <div class="row wrap" style="margin-top:10px">
+          <input type="number" id="sv-monthly" placeholder="Depósito mensal" oninput="calcSavings()">
+          <input type="number" id="sv-rate" placeholder="Taxa anual % (opcional)" oninput="calcSavings()">
+        </div>
+        <div id="sv-out" class="card" style="margin-top:14px;box-shadow:none;background:var(--bg2)">Informe o valor da meta e o depósito mensal.</div>
+      </div>
+      <div class="card">
+        <h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-birthday"/></svg> Calculadora de idade</h3>
+        <input type="date" id="age-dob" onchange="calcAge()" style="max-width:200px">
+        <div id="age-out" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="view" id="view-settings">
+    <header class="section-banner" data-tone="lilac">
+      <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-settings"/></svg> Configurações</h1>
+      <p class="sub">Personalize o planner e exporte backups dos seus dados.</p>
+    </header>
+    <div class="grid g2">
+      <div class="card">
+        <h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-person"/></svg> Perfil</h3>
+        <div class="frow"><label>Seu nome (para a saudação no painel)</label><input id="set-name" placeholder="Ex.: Alex" oninput="setName(this.value)"></div>
+        <div class="frow"><label>Meta diária de água (copos)</label><input id="set-water" type="number" min="1" max="20" oninput="setWaterGoal(this.value)"></div>
+      </div>
+      <div class="card">
+        <h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-appearance"/></svg> Aparência</h3>
+        <div class="seg" id="theme-btns">
+          <button data-t="light" onclick="setTheme('light')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-sun"/></svg> Claro</button>
+          <button data-t="dark" onclick="setTheme('dark')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-moon"/></svg> Escuro</button>
+        </div>
+        <p class="mini" style="margin-top:12px">O tema muda na hora e fica salvo neste dispositivo.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-save"/></svg> Backup e restauração</h3>
+        <div class="row wrap">
+          <button class="btn pri" onclick="exportData()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-download"/></svg> Exportar backup (JSON)</button>
+          <button class="btn" onclick="document.getElementById('imp-file').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-upload"/></svg> Importar backup</button>
+          <input type="file" id="imp-file" accept=".json,application/json" style="display:none" onchange="importData(this)">
+        </div>
+        <div class="row wrap" style="margin-top:12px">
+          <button class="btn danger" onclick="resetAll()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-trash"/></svg> Apagar todos os dados</button>
+        </div>
+        <p class="mini" style="margin-top:12px" id="set-storage"></p>
+      </div>
+      <div class="card">
+        <h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-info"/></svg> Sobre</h3>
+        <p style="font-size:14px">O Planner é seu organizador digital para acompanhar tarefas, metas, compromissos, finanças, humor e treinos. Seus registros ficam neste dispositivo.</p>
+        <p class="mini" style="margin-top:8px">Exporte um backup antes de limpar os dados do navegador ou trocar de aparelho.</p>
+      </div>
+    </div>
+  </section>
+
+  </main>
+</div>
+</div>
+<dialog class="modal note-dialog" id="note-dialog" aria-labelledby="note-dialog-title">
+  <div class="spread note-dialog-heading">
+    <h3 id="note-dialog-title"></h3>
+    <form method="dialog">
+      <button class="btn sm" aria-label="Fechar anotação" autofocus><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </form>
+  </div>
+  <div id="note-dialog-body"></div>
+</dialog>
+
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3 id="modal-title"></h3>
+    <div id="modal-fields"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:16px">
+      <button class="btn" onclick="closeModal()">Cancelar</button>
+      <button class="btn pri" id="modal-save" onclick="MODAL.onSave()">Salvar</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<noscript><p style="padding:20px">Ative o JavaScript para usar o planner.</p></noscript>
+<script src="js/utils.js?v=release-1"></script>
+<script src="js/store.js?v=planner-final-1"></script>
+<script src="js/ui.js?v=completo-1"></script>
+<script src="js/dashboard.js?v=completo-1"></script>
+<script src="js/tasks.js?v=16"></script>
+<script src="js/habits.js?v=16"></script>
+<script src="js/goals.js?v=category-theme-1"></script>
+<script src="js/calendar.js?v=category-theme-1"></script>
+<script src="js/planner.js?v=16"></script>
+<script src="js/notes.js?v=16"></script>
+<script src="js/journal.js?v=category-theme-1"></script>
+<script src="js/budget.js?v=16"></script>
+<script src="js/health.js?v=16"></script>
+<script src="js/media.js?v=16"></script>
+<script src="js/tools.js?v=16"></script>
+<script src="js/settings.js?v=planner-final-1"></script>
+<script src="js/workouts.js?v=release-1"></script>
+<script src="js/work.js?v=all-tabs"></script>
+<script src="js/app.js?v=completo-1"></script>
+</body>
+</html>
